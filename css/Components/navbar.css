@@ -1,0 +1,192 @@
+/* Modern Navbar Styles */
+.modern-navbar {
+  background: linear-gradient(135deg, var(--gray-900), var(--gray-800));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--white);
+  padding: var(--spacing-3) var(--spacing-6);
+  font-size: var(--font-size-sm);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.modern-navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  animation: shimmer 3s infinite;
+}
+
+.modern-navbar .posts {
+  padding: 0 var(--spacing-4);
+  margin: 0 var(--spacing-2);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.modern-navbar .posts p {
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.modern-navbar .posts i {
+  color: var(--secondary);
+  animation: pulse 2s infinite;
+}
+
+.modern-navbar .links {
+  padding: 0 var(--spacing-6) 0 0;
+}
+
+.modern-navbar .links ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-1);
+}
+
+.modern-navbar .links ul li {
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.modern-navbar .links ul li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.modern-navbar .links ul li:hover::before {
+  left: 100%;
+}
+
+.modern-navbar .links ul li:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.modern-navbar .links ul li a {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-weight: 500;
+  transition: all var(--transition);
+}
+
+.modern-navbar .links ul li a:hover {
+  color: var(--primary-light);
+  transform: scale(1.05);
+}
+
+.modern-navbar .links ul li i {
+  font-size: var(--font-size-xs);
+  transition: all var(--transition);
+}
+
+.modern-navbar .links ul li:hover i {
+  transform: rotate(360deg);
+}
+
+/* Language and Currency Selectors */
+.language-selector,
+.currency-selector {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-weight: 600;
+  position: relative;
+}
+
+.language-selector::after,
+.currency-selector::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  transition: all var(--transition);
+  transform: translateX(-50%);
+}
+
+.language-selector:hover::after,
+.currency-selector:hover::after {
+  width: 80%;
+}
+
+/* Gradient Text Animation */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--accent), var(--secondary));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease-in-out infinite;
+  font-weight: 700;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 991px) {
+  .modern-navbar {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .modern-navbar {
+    flex-direction: column;
+    gap: var(--spacing-3);
+    padding: var(--spacing-4);
+  }
+  
+  .modern-navbar .posts,
+  .modern-navbar .links {
+    padding: 0;
+    margin: 0;
+  }
+  
+  .modern-navbar .links ul {
+    flex-wrap: wrap;
+    gap: var(--spacing-2);
+  }
+  
+  .modern-navbar .links ul li {
+    padding: var(--spacing-2) var(--spacing-3);
+    font-size: var(--font-size-xs);
+  }
+}
+
+/* Animation for navbar items */
+.modern-navbar .links ul li:nth-child(1) { animation: slideInLeft 0.6s ease-out 0.1s both; }
+.modern-navbar .links ul li:nth-child(2) { animation: slideInLeft 0.6s ease-out 0.2s both; }
+.modern-navbar .links ul li:nth-child(3) { animation: slideInLeft 0.6s ease-out 0.3s both; }
+.modern-navbar .links ul li:nth-child(4) { animation: slideInLeft 0.6s ease-out 0.4s both; }
